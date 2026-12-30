@@ -1,244 +1,533 @@
-
 <!DOCTYPE html>
+
 <html lang="fa" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="google-site-verification" content="GhFMPI_8l-OVoQh4hI8_XSpRR25q85CQmaWwOCXUgVg">
-<meta name="description" content="ابزارینو؛ مجموعه‌ای از ابزارهای رایگان محاسبه تخفیف، درصد، اقساط، سن، BMI، طلا و تبدیل ارز">
+
 <title>ابزارینو | جعبه ابزار هوشمند</title>
+
 <style>
+
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--purple:#7056d9;--green:#19b889;--ink:#25233b;--muted:#77758d;--bg:#f6f5fc;--white:#fff}
+
+:root{--p:#7056d9;--g:#19b889;--ink:#25233b;--muted:#77758d;--bg:#f6f5fc}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.logo{font-size:24px;font-weight:900;color:var(--purple)}
-.logo span{color:var(--green)}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+
+header{position:sticky;top:0;z-index:5;background:#ffffffed;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+
+.logo{font-size:24px;font-weight:900;color:var(--p)}
+
+.logo span{color:var(--g)}
+
 header small{color:var(--muted)}
+
 .hero{margin:24px auto 20px;width:90%;max-width:1100px;padding:35px 25px;border-radius:26px;background:linear-gradient(120deg,#7056d9,#9477ed 60%,#20c69b);color:white;text-align:center;box-shadow:0 12px 30px #7056d933}
+
 .hero h1{font-size:clamp(25px,5vw,39px);margin:0 0 10px}
-.hero p{margin:0 0 22px;color:#ffffffed}
+
+.hero p{margin:0 0 22px}
+
 .search{width:100%;max-width:520px;padding:15px 20px;border:0;border-radius:14px;font:inherit;outline:none}
+
 main{width:90%;max-width:1100px;margin:25px auto}
+
 .section-title{font-size:21px;margin:25px 0 15px}
+
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+
 .tool{background:white;border:1px solid #eeeaf8;border-radius:19px;padding:18px;cursor:pointer;transition:.2s;box-shadow:0 4px 15px #31205c08}
-.tool:hover{transform:translateY(-4px);border-color:#cfc4fa;box-shadow:0 10px 24px #7056d91c}
+
+.tool:hover{transform:translateY(-3px);border-color:#cfc4fa}
+
 .tool .emoji{font-size:27px}
+
 .tool h3{margin:8px 0 4px;font-size:16px}
+
 .tool p{margin:0;color:var(--muted);font-size:12px}
+
 #panel{display:none;background:white;border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 8px 28px #30205c12}
+
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
 .panel-head h2{font-size:20px;margin:0}
+
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+
 label{font-size:13px;color:#5d5a70}
+
 input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #e5e1ef;border-radius:12px;font:inherit;outline:none;background:#fcfbff}
-input:focus{border-color:var(--purple)}
+
+input:focus{border-color:var(--p)}
+
 button{border:0;border-radius:12px;padding:12px 19px;font:inherit;cursor:pointer}
-.calculate{background:var(--purple);color:white;width:100%;font-weight:700}
+
+.calculate{background:var(--p);color:white;width:100%;font-weight:700}
+
 .close{background:#f1eff8;color:#625b7c}
+
 .result{display:none;margin-top:16px;padding:17px;border-radius:13px;background:#eafaf4;color:#087c5a;font-weight:700;line-height:2;overflow-wrap:anywhere}
+
 .note{font-size:12px;color:var(--muted);margin-top:12px}
+
 footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
+
 @media(max-width:750px){.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{padding:14px}.tool h3{font-size:14px}.hero{padding:28px 16px}.fields{grid-template-columns:1fr}}
+
 @media(max-width:360px){.tools{grid-template-columns:1fr}}
+
 </style>
+
 </head>
+
 <body>
-<header>
- <div class="logo">ابزار<span>ینو</span></div>
- <small>جعبه ابزار هوشمند شما</small>
-</header>
+
+<header><div class="logo">ابزار<span>ینو</span></div><small>جعبه ابزار هوشمند شما</small></header>
 
 <section class="hero">
- <h1>هر محاسبه‌ای، ساده و سریع!</h1>
- <p>مجموعه‌ای از ابزارهای کاربردی و رایگان برای زندگی روزمره</p>
- <input class="search" id="search" placeholder="🔍 جست‌وجوی ابزار موردنظر...">
+
+<h1>هر محاسبه‌ای، ساده و سریع!</h1>
+
+<p>مجموعه‌ای از ابزارهای کاربردی و رایگان برای زندگی روزمره</p>
+
+<input class="search" id="search" placeholder="🔍 جست‌وجوی ابزار موردنظر...">
+
 </section>
 
 <main>
- <h2 class="section-title">🧰 ابزارهای کاربردی</h2>
- <section class="tools" id="tools"></section>
 
- <section id="panel">
-  <div class="panel-head">
-   <h2 id="toolTitle">محاسبه</h2>
-   <button class="close" onclick="closePanel()">بستن ✕</button>
-  </div>
-  <div class="fields" id="fields"></div>
-  <button class="calculate" onclick="calculate()">محاسبه کن</button>
-  <div class="result" id="result"></div>
-  <div class="note" id="note"></div>
- </section>
+<h2 class="section-title">🧰 ابزارهای کاربردی</h2>
+
+<section class="tools" id="tools"></section>
+
+<section id="panel">
+
+<div class="panel-head"><h2 id="toolTitle">محاسبه</h2><button class="close" onclick="closePanel()">بستن ✕</button></div>
+
+<div class="fields" id="fields"></div>
+
+<button class="calculate" onclick="calculate()">محاسبه کن</button>
+
+<div class="result" id="result"></div>
+
+<div class="note" id="note"></div>
+
+</section>
+
 </main>
 
-<footer>
- <div>ابزارینو | استفاده از ابزارها رایگان است 💜</div>
- <div>© ۲۰۲۶ Abzarino</div>
-</footer>
+<footer><div>ابزارینو | استفاده از ابزارها رایگان است 💜</div><div>© ۲۰۲۶ Abzarino</div></footer>
 
 <script>
+
+'use strict';
+
 const tools=[
+
 {id:'discount',icon:'🏷️',title:'محاسبه تخفیف',desc:'قیمت نهایی پس از تخفیف',fields:['قیمت اصلی (تومان)','درصد تخفیف']},
+
 {id:'percent',icon:'📊',title:'محاسبه درصد',desc:'محاسبه درصد یک عدد',fields:['عدد','درصد']},
+
 {id:'loan',icon:'🏦',title:'محاسبه اقساط وام',desc:'قسط ماهانه و مجموع بازپرداخت',fields:['مبلغ وام (تومان)','نرخ سود سالانه (%)','مدت بازپرداخت (ماه)']},
+
 {id:'interest',icon:'💰',title:'محاسبه سود ساده',desc:'محاسبه سود سرمایه',fields:['اصل سرمایه (تومان)','نرخ سود سالانه (%)','مدت (سال)']},
+
 {id:'sum',icon:'➕',title:'جمع دو عدد',desc:'جمع سریع اعداد',fields:['عدد اول','عدد دوم']},
-{id:'distance',icon:'🚗',title:'تبدیل کیلومتر و متر',desc:'تبدیل واحد مسافت',fields:['مقدار']},
+
+{id:'distance',icon:'🚗',title:'تبدیل کیلومتر و متر',desc:'تبدیل واحد مسافت',fields:['مقدار (کیلومتر)']},
+
 {id:'average',icon:'🧮',title:'محاسبه میانگین',desc:'میانگین چند عدد',fields:['عدد اول','عدد دوم','عدد سوم']},
+
 {id:'increase',icon:'📈',title:'درصد افزایش',desc:'محاسبه افزایش قیمت',fields:['مقدار اولیه','درصد افزایش']},
+
 {id:'ratio',icon:'⚖️',title:'محاسبه نسبت',desc:'نسبت دو عدد به یکدیگر',fields:['عدد اول','عدد دوم']},
-{id:'length',icon:'📏',title:'تبدیل سانتی‌متر و متر',desc:'تبدیل واحد طول',fields:['مقدار']},
-{id:'age',icon:'🎂',title:'محاسبه سن',desc:'محاسبه سن از روی تاریخ تولد',fields:['تاریخ تولد (میلادی، مانند 1995-05-20)']},
+
+{id:'length',icon:'📏',title:'تبدیل سانتی‌متر و متر',desc:'تبدیل واحد طول',fields:['مقدار (متر)']},
+
+{id:'age',icon:'🎂',title:'محاسبه سن',desc:'محاسبه سن از روی تاریخ تولد',fields:['تاریخ تولد (میلادی، مانند 1995-05-20)'],date:true},
+
 {id:'bmi',icon:'⚕️',title:'محاسبه شاخص BMI',desc:'محاسبه شاخص توده بدنی',fields:['وزن (کیلوگرم)','قد (سانتی‌متر)']},
+
 {id:'gold',icon:'🥇',title:'محاسبه قیمت طلا',desc:'محاسبه قیمت تقریبی طلا',fields:['وزن طلا (گرم)','قیمت هر گرم (تومان)','اجرت و سود و مالیات (درصد)']},
+
 {id:'currency',icon:'💱',title:'تبدیل ارز',desc:'تبدیل ارز با نرخ دلخواه',fields:['مبلغ ارز','نرخ هر واحد به تومان']},
+
 {id:'salary',icon:'💼',title:'محاسبه حقوق و اضافه‌کاری',desc:'محاسبه حقوق با اضافه‌کاری',fields:['حقوق پایه ماهانه (تومان)','ساعت اضافه‌کاری','مبلغ هر ساعت اضافه‌کاری (تومان)']},
+
 {id:'calories',icon:'🔥',title:'محاسبه کالری روزانه',desc:'تخمین کالری موردنیاز',fields:['وزن (کیلوگرم)','قد (سانتی‌متر)','سن (سال)','ضریب فعالیت (1.2 تا 1.9)']},
+
 {id:'dollar',icon:'💵',title:'تبدیل دلار و یورو',desc:'تبدیل با نرخ دستی',fields:['مبلغ','نرخ دلار به تومان','نرخ یورو به تومان']},
-{id:'rial',icon:'🇮🇷',title:'تبدیل ریال و تومان',desc:'تبدیل ریال به تومان و برعکس',fields:['مبلغ']},
+
+{id:'rial',icon:'🇮🇷',title:'تبدیل ریال و تومان',desc:'تبدیل ریال به تومان و برعکس',fields:['مبلغ (ریال)']},
+
 {id:'password',icon:'🔐',title:'تولید رمز عبور',desc:'ساخت رمز تصادفی امن‌تر',fields:['طول رمز (مثلاً 16)']},
-{id:'qr',icon:'📱',title:'ساخت QR Code',desc:'ساخت کد QR برای متن یا لینک',fields:['متن یا لینک موردنظر']}
+
+{id:'qr',icon:'📱',title:'ساخت QR Code',desc:'ساخت کد QR برای متن یا لینک',fields:['متن یا لینک موردنظر'],text:true}
+
 ];
 
 let current=null;
-const toolsBox=document.getElementById('tools');
+
+const $=id=>document.getElementById(id);
+
 function renderTools(filter=''){
- toolsBox.innerHTML='';
- tools.filter(t=>(t.title+' '+t.desc).includes(filter)).forEach(t=>{
-  const card=document.createElement('article');
-  card.className='tool';
-  card.innerHTML=`<div class="emoji">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>`;
-  card.onclick=()=>openTool(t.id);
-  toolsBox.appendChild(card);
- });
+
+$('tools').innerHTML='';
+
+tools.filter(t=>(t.title+' '+t.desc).includes(filter)).forEach(t=>{
+
+const card=document.createElement('article');
+
+card.className='tool';
+
+card.innerHTML=`<div class="emoji">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>`;
+
+card.addEventListener('click',()=>openTool(t.id));
+
+$('tools').appendChild(card);
+
+});
+
 }
-document.getElementById('search').addEventListener('input',e=>renderTools(e.target.value.trim()));
+
+$('search').addEventListener('input',e=>renderTools(e.target.value.trim()));
+
 renderTools();
 
 function openTool(id){
- current=tools.find(t=>t.id===id);
- document.getElementById('toolTitle').textContent=current.icon+' '+current.title;
- const box=document.getElementById('fields');
- box.innerHTML='';
- current.fields.forEach((f,i)=>{
-  const label=document.createElement('label');
-  label.textContent=f;
-  const input=document.createElement('input');
-  input.id='v'+i;
-  input.type='text';
-  input.inputMode='decimal';
-  input.placeholder='مقدار را وارد کنید';
-  label.appendChild(input);
-  box.appendChild(label);
- });
- document.getElementById('result').style.display='none';
- document.getElementById('note').textContent='';
- document.getElementById('panel').style.display='block';
- document.getElementById('panel').scrollIntoView({behavior:'smooth'});
+
+current=tools.find(t=>t.id===id);
+
+$('toolTitle').textContent=current.icon+' '+current.title;
+
+$('fields').innerHTML='';
+
+current.fields.forEach((f,i)=>{
+
+const label=document.createElement('label');
+
+label.textContent=f;
+
+const input=document.createElement('input');
+
+input.id='v'+i;
+
+input.type='text';
+
+input.inputMode=current.date||current.text?'text':'decimal';
+
+input.placeholder=current.date?'1995-05-20':'مقدار را وارد کنید';
+
+if(!current.date&&!current.text)input.addEventListener('input',formatInput);
+
+label.appendChild(input);
+
+$('fields').appendChild(label);
+
+});
+
+$('result').style.display='none';
+
+$('note').textContent='';
+
+$('panel').style.display='block';
+
+$('panel').scrollIntoView({behavior:'smooth'});
+
 }
-function closePanel(){document.getElementById('panel').style.display='none'}
-function raw(i){return document.getElementById('v'+i).value.trim()}
-function num(i){return Number(raw(i).replace(/\./g,'').replace(/,/g,'.').replace(/[٬،\s]/g,''))}
+
+function closePanel(){$('panel').style.display='none'}
+
+function toLatin(s){
+
+return String(s)
+
+.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+
+.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+
+.replace(/٫/g,'.')
+
+.replace(/[٬،,\s]/g,'');
+
+}
+
+function raw(i){return $('v'+i).value.trim()}
+
+function num(i){
+
+const s=toLatin(raw(i));
+
+return s===''?NaN:Number(s);
+
+}
+
+function formatInput(e){
+
+const el=e.target;
+
+let start=el.selectionStart;
+
+let old=el.value;
+
+let clean=toLatin(old).replace(/[^0-9.-]/g,'');
+
+const parts=clean.split('.');
+
+if(parts.length>2)clean=parts.shift()+'.'+parts.join('');
+
+let sign=clean.startsWith('-')?'-':'';
+
+clean=clean.replace(/-/g,'');
+
+let [whole,...dec]=clean.split('.');
+
+whole=whole.replace(/^0+(?=\d)/,'');
+
+let grouped=whole.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+
+let formatted=sign+grouped+(dec.length?'.'+dec.join(''):clean.endsWith('.')?'.':'');
+
+el.value=formatted;
+
+let diff=formatted.length-old.length;
+
+try{el.setSelectionRange(Math.max(0,start+diff),Math.max(0,start+diff))}catch(_){}
+
+}
+
 function fmt(n){
- if(!Number.isFinite(n))return 'نامعتبر';
- return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n);
+
+if(!Number.isFinite(n))return 'نامعتبر';
+
+return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+
 }
+
 function show(text,note=''){
- const r=document.getElementById('result');
- r.style.display='block';
- r.textContent=text;
- document.getElementById('note').textContent=note;
+
+$('result').style.display='block';
+
+$('result').textContent=text;
+
+$('note').textContent=note;
+
 }
+
 function calculate(){
- let a=num(0),b=num(1),c=num(2),d=num(3),out='',note='';
- switch(current.id){
- case'discount':
- if(a<0||b<0||b>100)return show('مقادیر واردشده معتبر نیستند.');
- out='مبلغ تخفیف: '+fmt(a*b/100)+' تومان | قیمت نهایی: '+fmt(a*(1-b/100))+' تومان';break;
- case'percent':
- out=fmt(a*b/100);break;
- case'loan':
- if(a<=0||c<=0||b<0)return show('لطفاً مقادیر معتبر وارد کنید.');
- let r=b/1200, payment=r===0?a/c:a*r*Math.pow(1+r,c)/(Math.pow(1+r,c)-1);
- out='قسط ماهانه تقریبی: '+fmt(payment)+' تومان | مجموع پرداخت: '+fmt(payment*c)+' تومان';note='محاسبه تقریبی است و کارمزد و شرایط بانک را شامل نمی‌شود.';break;
- case'interest':
- out='سود: '+fmt(a*b*c/100)+' تومان | اصل و سود: '+fmt(a+a*b*c/100)+' تومان';break;
- case'sum':
- out='حاصل جمع: '+fmt(a+b);break;
- case'distance':
- out=fmt(a)+' کیلومتر = '+fmt(a*1000)+' متر | '+fmt(a)+' متر = '+fmt(a/1000)+' کیلومتر';break;
- case'average':
- out='میانگین: '+fmt((a+b+c)/3);break;
- case'increase':
- out='مقدار افزایش: '+fmt(a*b/100)+' | مقدار نهایی: '+fmt(a*(1+b/100));break;
- case'ratio':
- if(b===0)return show('عدد دوم نمی‌تواند صفر باشد.');
- out='نسبت: '+fmt(a/b)+' به ۱';break;
- case'length':
- out=fmt(a)+' متر = '+fmt(a*100)+' سانتی‌متر | '+fmt(a)+' سانتی‌متر = '+fmt(a/100)+' متر';break;
- case'age':
- let birth=new Date(raw(0)),today=new Date();
- if(!raw(0)||isNaN(birth)||birth>today)return show('تاریخ تولد را به شکل 1995-05-20 وارد کنید.');
- let years=today.getFullYear()-birth.getFullYear(),months=today.getMonth()-birth.getMonth(),days=today.getDate()-birth.getDate();
- if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
- if(months<0){years--;months+=12}
- out=`سن شما: ${fmt(years)} سال، ${fmt(months)} ماه و ${fmt(days)} روز`;break;
- case'bmi':
- if(b<=0||a<=0)return show('وزن و قد باید بیشتر از صفر باشند.');
- let bmi=a/Math.pow(b/100,2);
- out='شاخص BMI: '+fmt(bmi)+' — '+(bmi<18.5?'کمبود وزن':bmi<25?'محدوده معمول':bmi<30?'اضافه وزن':'چاقی');
- note='این عدد فقط یک تخمین عمومی است و تشخیص پزشکی محسوب نمی‌شود.';break;
- case'gold':
- if(a<0||b<0)return show('مقادیر معتبر وارد کنید.');
- out='قیمت تقریبی: '+fmt(a*b*(1+(c||0)/100))+' تومان';
- note='نرخ طلا، اجرت و مالیات را دستی وارد کنید.';break;
- case'currency':
- out='مبلغ به تومان: '+fmt(a*b)+' تومان';break;
- case'salary':
- out='حقوق کل تقریبی: '+fmt(a+b*c)+' تومان';break;
- case'calories':
- if(a<=0||b<=0||c<=0||d<=0)return show('همه مقادیر را به‌درستی وارد کنید.');
- let cal=(10*a+6.25*b-5*c+5)*d;
- out='کالری روزانه تخمینی: '+fmt(cal)+' کیلوکالری';
- note='این تخمین بر اساس فرمول عمومی بزرگسالان است.';break;
- case'dollar':
- out='معادل دلار: '+fmt(a*b)+' تومان | معادل یورو: '+fmt(a*c)+' تومان';break;
- case'rial':
- out=fmt(a)+' ریال = '+fmt(a/10)+' تومان | '+fmt(a)+' تومان = '+fmt(a*10)+' ریال';break;
- case'password':
- let len=Math.max(6,Math.min(64,Math.floor(a)||16));
- let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
- let pass='';
- if(window.crypto&&crypto.getRandomValues){
-  let bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
-  for(let x of bytes)pass+=chars[x%chars.length];
- }else{for(let i=0;i<len;i++)pass+=chars[Math.floor(Math.random()*chars.length)]}
- show('رمز ساخته‌شده: '+pass+' — برای کپی‌کردن روی نتیجه نگه دارید.');return;
- case'qr':
- if(!raw(0))return show('لطفاً متن یا لینک را وارد کنید.');
- show('در حال ساخت QR Code...');
- const old=document.getElementById('qrscript');
- if(!window.QRCode){
-  if(!old){let s=document.createElement('script');s.id='qrscript';s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';document.head.appendChild(s);s.onload=makeQR;s.onerror=()=>show('بارگذاری ابزار QR انجام نشد. اینترنت را بررسی کنید.')}
-  else old.onload=makeQR;
- }else makeQR();
- return;
- }
- show(out,note);
+
+if(!current)return;
+
+const vals=Array.from($('fields').querySelectorAll('input'));
+
+if(current.date){
+
+const birth=new Date(raw(0)+'T00:00:00');
+
+const today=new Date();
+
+if(!raw(0)||isNaN(birth)||birth>today)return show('تاریخ تولد را به شکل 1995-05-20 وارد کنید.');
+
+let y=today.getFullYear()-birth.getFullYear();
+
+let m=today.getMonth()-birth.getMonth();
+
+let d=today.getDate()-birth.getDate();
+
+if(d<0){m--;d+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
+
+if(m<0){y--;m+=12}
+
+return show(`سن شما: ${y} سال، ${m} ماه و ${d} روز`);
+
 }
-function makeQR(){
- const r=document.getElementById('result');
- r.textContent='';
- const holder=document.createElement('div');
- holder.id='qrcode';
- holder.style.margin='12px auto';
- holder.style.width='fit-content';
- r.appendChild(holder);
- if(window.QRCode)new QRCode(holder,{text:raw(0),width:200,height:200});
- else r.textContent='ساخت QR Code ممکن نشد. اتصال اینترنت را بررسی کنید.';
+
+if(current.text){
+
+const text=raw(0);
+
+if(!text)return show('لطفاً متن یا لینک را وارد کنید.');
+
+return makeQR(text);
+
 }
+
+const v=vals.map((_,i)=>num(i));
+
+if(v.some(x=>!Number.isFinite(x)))return show('لطفاً همه کادرها را با عدد معتبر پر کنید.');
+
+const [a,b,c,d]=v;
+
+let out='',note='';
+
+switch(current.id){
+
+case'discount':
+
+if(a<0||b<0||b>100)return show('قیمت باید مثبت و درصد تخفیف بین صفر تا ۱۰۰ باشد.');
+
+out=`مبلغ تخفیف: ${fmt(a*b/100)} تومان | قیمت نهایی: ${fmt(a*(1-b/100))} تومان`;
+
+break;
+
+case'percent':out=`${fmt(a*b/100)}`;break;
+
+case'loan':
+
+if(a<=0||c<=0||b<0)return show('لطفاً مقادیر معتبر وارد کنید.');
+
+{
+
+let r=b/1200;
+
+let pay=r===0?a/c:a*r*Math.pow(1+r,c)/(Math.pow(1+r,c)-1);
+
+out=`قسط ماهانه تقریبی: ${fmt(pay)} تومان | مجموع پرداخت: ${fmt(pay*c)} تومان`;
+
+note='محاسبه تقریبی است و کارمزد و شرایط بانک را شامل نمی‌شود.';
+
+}
+
+break;
+
+case'interest':out=`سود: ${fmt(a*b*c/100)} تومان | اصل و سود: ${fmt(a+a*b*c/100)} تومان`;break;
+
+case'sum':out=`حاصل جمع: ${fmt(a+b)}`;break;
+
+case'distance':out=`${fmt(a)} کیلومتر = ${fmt(a*1000)} متر`;break;
+
+case'average':out=`میانگین: ${fmt((a+b+c)/3)}`;break;
+
+case'increase':out=`مقدار افزایش: ${fmt(a*b/100)} | مقدار نهایی: ${fmt(a*(1+b/100))}`;break;
+
+case'ratio':
+
+if(b===0)return show('عدد دوم نمی‌تواند صفر باشد.');
+
+out=`نسبت: ${fmt(a/b)} به ۱`;break;
+
+case'length':out=`${fmt(a)} متر = ${fmt(a*100)} سانتی‌متر`;break;
+
+case'bmi':
+
+if(a<=0||b<=0)return show('وزن و قد باید بیشتر از صفر باشند.');
+
+{
+
+let x=a/Math.pow(b/100,2);
+
+out=`شاخص BMI: ${fmt(x)} — ${x<18.5?'کمبود وزن':x<25?'محدوده معمول':x<30?'اضافه وزن':'چاقی'}`;
+
+}
+
+note='این عدد فقط یک تخمین عمومی است.';
+
+break;
+
+case'gold':
+
+if(a<0||b<0)return show('مقادیر معتبر وارد کنید.');
+
+out=`قیمت تقریبی: ${fmt(a*b*(1+c/100))} تومان`;break;
+
+case'currency':out=`مبلغ به تومان: ${fmt(a*b)} تومان`;break;
+
+case'salary':out=`حقوق کل تقریبی: ${fmt(a+b*c)} تومان`;break;
+
+case'calories':
+
+if(a<=0||b<=0||c<=0||d<=0)return show('همه مقادیر را به‌درستی وارد کنید.');
+
+out=`کالری روزانه تخمینی: ${fmt((10*a+6.25*b-5*c+5)*d)} کیلوکالری`;
+
+note='تخمین عمومی بزرگسالان است.';
+
+break;
+
+case'dollar':out=`معادل دلار: ${fmt(a*b)} تومان | معادل یورو: ${fmt(a*c)} تومان`;break;
+
+case'rial':out=`${fmt(a)} ریال = ${fmt(a/10)} تومان`;break;
+
+case'password':
+
+{
+
+let len=Math.max(6,Math.min(64,Math.floor(a)||16));
+
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+
+let pass='';
+
+if(window.crypto&&crypto.getRandomValues){
+
+let bytes=new Uint32Array(len);
+
+crypto.getRandomValues(bytes);
+
+for(let x of bytes)pass+=chars[x%chars.length];
+
+}else{
+
+for(let i=0;i<len;i++)pass+=chars[Math.floor(Math.random()*chars.length)];
+
+}
+
+out=`رمز ساخته‌شده: ${pass}`;
+
+}
+
+break;
+
+default:return show('این ابزار هنوز آماده نیست.');
+
+}
+
+show(out,note);
+
+}
+
+function makeQR(text){
+
+show('در حال ساخت QR Code...');
+
+const script=document.createElement('script');
+
+script.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+
+script.onload=()=>{
+
+const r=$('result');
+
+r.textContent='';
+
+const holder=document.createElement('div');
+
+holder.style.width='fit-content';
+
+holder.style.margin='12px auto';
+
+r.appendChild(holder);
+
+new QRCode(holder,{text,width:200,height:200});
+
+};
+
+script.onerror=()=>show('بارگذاری ابزار QR انجام نشد. اینترنت را بررسی کنید.');
+
+document.head.appendChild(script);
+
+}
+
 </script>
+
 </body>
+
 </html>
